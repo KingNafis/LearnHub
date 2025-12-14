@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact | LearnHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Links from courses.html for consistency -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* Common styles based on the implied design of courses.html */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f5f5; /* Light background for consistency with courses.html structure */
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Navbar styles (extracted/recreated for standalone use) */
+    header {
+      background-color: #2c3e50; /* Dark header background */
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .navbar {
+      padding: 1rem 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #ecf0f1;
+    }
+    .logo .tagline {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #bdc3c7;
+    }
+    .nav-links a {
+      color: #ecf0f1;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #3498db;
+    }
+    .login-btn {
+      background-color: #e74c3c;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      color: white !important;
+    }
+    .login-btn:hover {
+      background-color: #c0392b;
+      color: white;
+    }
+    .hamburger {
+      display: none;
+    }
+
+    /* Contact page specific styles (modified to fit new light theme) */
+    .contact-container {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 35px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-container h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      margin-bottom: 20px;
+      background: #fff;
+      color: #333;
+      font-size: 1rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid #3498db;
+      border-color: #3498db;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #2ecc71;
+      border: none;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #27ae60;
+      transform: translateY(-2px);
+    }
+
+    .info {
+      text-align: center;
+      margin-top: 30px;
+      color: #555;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .info p {
+      margin: 5px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2c3e50;
+      color: #9ca3af;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <h1>LearnHub</h1>
+        <p class="tagline">Expand your knowledge</p>
+      </div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/courses">Courses</a>
+        <a href="/about">About</a>
+        <a href="/contact" class="active">Contact</a>
+        <a href="/login" class="login-btn">
+          <i class="fas fa-sign-in-alt"></i> Log In
+        </a>
+      </div>
+      <button class="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="contact-container">
+    <h1><i class="fas fa-envelope"></i> Contact Us</h1>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email">
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" placeholder="Write your message..."></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="info">
+      <p>📧 support@learnhub.com</p>
+      <p>📍 Dhaka, Bangladesh</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 LearnHub. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

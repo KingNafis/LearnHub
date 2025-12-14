@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>About | LearnHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Links from courses.html for consistency -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Common styles based on the implied design of courses.html */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5; /* Light background for consistency with courses.html structure */
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navbar styles (extracted/recreated for standalone use) */
+        header {
+            background-color: #2c3e50; /* Dark header background */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .navbar {
+            padding: 1rem 0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: #ecf0f1;
+        }
+        .logo .tagline {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #bdc3c7;
+        }
+        .nav-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #3498db;
+        }
+        .login-btn {
+            background-color: #e74c3c;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            color: white !important;
+        }
+        .login-btn:hover {
+            background-color: #c0392b;
+            color: white;
+        }
+        .hamburger {
+            display: none;
+        }
+
+        /* Page specific styles (modified to fit new light theme) */
+        .about-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-container h2 {
+            color: #3498db;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .about-container p {
+            line-height: 1.7;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .features {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border-left: 5px solid #2ecc71;
+        }
+
+        .feature-card h3 {
+            color: #2ecc71;
+            margin-top: 0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #2c3e50;
+            color: #9ca3af;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <h1>LearnHub</h1>
+                <p class="tagline">Expand your knowledge</p>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/courses">Courses</a>
+                <a href="/about" class="active">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/login" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Log In
+                </a>
+            </div>
+            <button class="hamburger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="about-container">
+        <h2>What is EduTrack?</h2>
+        <p>
+            EduTrack is a smart academic management system designed to help students and teachers
+            efficiently track attendance, quizzes, class tests (CT), and overall academic performance.
+            The platform ensures transparency, accuracy, and easy access to academic records.
+        </p>
+
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to simplify academic data management by providing a secure, user-friendly
+            platform where teachers can upload attendance and marks, and students can view their
+            progress anytime, anywhere.
+        </p>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>📊 Attendance Tracking</h3>
+                <p>Teachers can easily take and manage attendance digitally.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📝 Marks Management</h3>
+                <p>Quiz and CT marks are uploaded and stored securely.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔒 Secure Access</h3>
+                <p>Role-based login ensures data privacy for students and teachers.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 LearnHub. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

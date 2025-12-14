@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <h1>LearnHub</h1>
+                <p class="tagline">Expand your knowledge</p>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/courses" class="active">Courses</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/login" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Log In
+                </a>
+            </div>
+            <button class="hamburger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    <div class="hero">
+        <div class="container hero-content">
+            <h2 class="animate__animated animate__fadeInDown">Discover Our Courses</h2>
+            <p class="animate__animated animate__fadeInUp">Professional learning paths for your career growth</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section class="course-intro">
+        <h3>Featured Learning Programs</h3>
+        <p>Browse our carefully curated selection of professional courses designed to help you advance in your career.</p>
+    </section>
+
+    <section class="course-grid">
+        <div class="course-card" th:each="course : ${courses}">
+            <div class="course-badge">Popular</div>
+            <div class="course-image">
+                <img th:src="${course.imageUrl}" th:alt="${course.title}">
+            </div>
+            <div class="course-content">
+                <div class="course-meta">
+                    <span class="level">Intermediate</span>
+                    <span class="duration"><i class="far fa-clock"></i> 8h 30m</span>
+                </div>
+                <h3 th:text="${course.title}"></h3>
+                <p th:text="${course.description}"></p>
+                <div class="btn-group">
+                    <a href="javascript:void(0);"
+                       th:attr="onclick=|openPlaylist('${course.playlistId}')|"
+                       class="btn-play">
+                        <i class="fas fa-play"></i> Watch Videos
+                    </a>
+                    <a href="javascript:void(0);"
+                       th:attr="onclick=|openIframeContent('${course.documentationUrl}')|"
+                       class="btn-doc">
+                        <i class="fas fa-book"></i> Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <div class="footer-section">
+            <h4>LearnHub</h4>
+            <p>Professional learning platform designed to help you acquire new skills and advance your career.</p>
+            <div class="social-icons">
+                <a href="https://github.com/KingNafis"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/hossain-mohammad-abujar-b17635191/"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.facebook.com/hmanafis.33"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.youtube.com/@KingNafis33"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2023</span> LearnHub. All rights reserved.</p>
+    </div>
+</footer>
+
+<div class="modal" id="playerModal">
+    <div class="modal-content">
+        <span class="close" onclick="closePlayer()">&times;</span>
+        <div id="playerContainer"></div>
+    </div>
+</div>
+
+<script>
+    // Mobile menu toggle
+    document.querySelector('.hamburger').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    function openPlaylist(playlistId) {
+        const embedUrl = `https://www.youtube.com/embed/videoseries?list=${playlistId}`;
+        const container = document.getElementById('playerContainer');
+        container.innerHTML = `
+            <div class="iframe-container">
+                <iframe src="${embedUrl}"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+            <button onclick="window.open('${embedUrl}', '_blank')" class="btn-external">
+                <i class="fas fa-external-link-alt"></i> Open in YouTube
+            </button>
+        `;
+        document.getElementById('playerModal').style.display = 'flex';
+    }
+
+    function openIframeContent(docUrl) {
+        const container = document.getElementById('playerContainer');
+        container.innerHTML = `
+            <div class="iframe-container">
+                <iframe sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                       src="${docUrl}"></iframe>
+            </div>
+            <button onclick="window.open('${docUrl}', '_blank')" class="btn-external">
+                <i class="fas fa-external-link-alt"></i> Open in New Tab
+            </button>
+        `;
+        document.getElementById('playerModal').style.display = 'flex';
+    }
+
+    function closePlayer() {
+        document.getElementById('playerModal').style.display = 'none';
+        document.getElementById('playerContainer').innerHTML = '';
+    }
+</script>
+</body>
+</html>
